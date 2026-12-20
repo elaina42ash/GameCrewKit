@@ -41,12 +41,15 @@ try {
         "-p:RuntimeFrameworkVersion=$runtimeVersion",'-p:DebugType=None','-p:DebugSymbols=false','-o',$bin)
 
     # 3. 用共同的目录结构分发手册和工具。清单只包括公开材料与示例，不扫描本地工作记录。
-    foreach ($folder in 'Hub','Playbook','examples','examples/encounter','licenses') {
+    foreach ($folder in 'Hub','Playbook','docs','docs/images','examples','examples/encounter','licenses') {
         New-Item -Path (Join-Path $stage $folder) -ItemType Directory | Out-Null
     }
     $documents = @(
         'LICENSE'
         'README.md'
+        'docs/images/studio.png'
+        'docs/images/crew.svg'
+        'docs/images/retry.svg'
         'TEAM.md'
         'THIRD-PARTY.md'
         'Hub/README.md'

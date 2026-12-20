@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="388" viewBox="0 0 960 388" role="img" aria-labelledby="title desc" text-anchor="middle" font-family="'Noto Sans CJK SC','Noto Sans SC','Microsoft YaHei','PingFang SC',sans-serif">
+  <title id="title">第六章关卡稿的两次修订</title>
+  <desc id="desc">玩家错过第一次打断。初稿 R3 只写到挥击结束。修订稿 R4 在敌人收步时清掉上次输入，在再次举锤时给玩家一次新机会。</desc>
+  <defs>
+    <g id="hero">
+      <path fill="#132440" d="M20 0h3v1H20zM19 1h1v1H19zM23 1h1v1H23zM18 2h1v1H18zM24 2h1v1H24zM16 3h1v1H16zM25 3h1v2H25zM17 4h1v1H17zM16 5h1v2H16zM23 5h2v1H23zM1 6h2v1H1zM5 6h2v1H5zM11 6h2v1H11zM23 6h1v2H23zM3 7h1v1H3zM7 7h3v1H7zM14 7h3v1H14zM28 7h1v2H28zM2 8h2v1H2zM12 8h2v1H12zM16 8h1v2H16zM22 8h1v2H22zM1 9h1v1H1zM5 9h2v1H5zM9 9h4v1H9zM14 9h1v2H14zM27 9h1v1H27zM23 10h1v1H23zM26 10h1v1H26zM13 11h1v1H13zM17 11h1v1H17zM22 11h1v2H22zM25 11h1v1H25zM12 12h1v1H12zM15 12h2v1H15zM24 12h1v2H24zM13 13h3v1H13zM21 13h1v1H21zM16 14h1v1H16zM22 14h2v1H22zM15 15h1v2H15zM19 15h1v1H19zM22 15h1v1H22zM18 16h1v1H18zM20 16h1v4H20zM23 16h1v3H23zM14 17h1v2H14zM17 17h1v2H17zM13 19h1v1H13zM16 19h2v1H16zM24 19h1v1H24zM13 20h5v1H13zM20 20h5v1H20z"/>
+      <path fill="#998451" d="M20 1h3v1H20zM19 2h2v1H19zM22 2h2v1H22zM17 3h3v1H17zM22 3h3v1H22zM18 4h7v1H18zM17 5h2v1H17zM21 5h1v1H21zM17 6h1v1H17zM17 10h3v1H17zM18 11h4v1H18zM21 12h1v1H21zM16 13h2v1H16zM19 14h3v1H19zM16 15h3v1H16zM20 15h2v1H20zM16 16h2v1H16zM21 16h2v1H21z"/>
+      <path fill="#686043" d="M21 2h1v1H21zM20 3h2v1H20zM19 12h1v1H19zM18 13h2v1H18zM15 17h2v1H15zM21 17h2v1H21zM16 18h1v1H16zM22 18h1v1H22zM14 19h2v1H14zM21 19h1v1H21zM23 19h1v1H23z"/>
+      <path fill="#c36d4b" d="M19 5h1v1H19zM17 7h2v1H17zM19 8h2v1H19zM15 10h1v1H15zM14 11h1v1H14zM16 11h1v1H16zM13 12h2v1H13zM22 13h1v1H22z"/>
+      <path fill="#ffc580" d="M20 5h1v1H20zM22 5h1v1H22zM18 6h1v1H18zM21 6h2v1H21zM20 7h1v1H20zM22 7h1v1H22zM21 8h1v1H21zM16 10h1v1H16zM15 11h1v1H15zM23 13h1v1H23z"/>
+      <path fill="#ff503c" d="M3 6h2v1H3zM4 7h3v1H4zM10 7h4v1H10zM6 8h2v1H6zM9 8h2v1H9zM17 8h2v1H17zM7 9h2v1H7zM17 9h4v1H17zM20 10h2v1H20zM17 14h2v1H17z"/>
+      <path fill="#ffdc9a" d="M19 6h2v1H19zM19 7h1v1H19zM23 12h1v1H23z"/>
+      <path fill="#25324b" d="M21 7h1v1H21z"/>
+      <path fill="#f2ffe1" d="M27 7h1v1H27zM26 8h1v1H26zM25 9h1v1H25zM24 10h1v1H24zM23 11h1v1H23z"/>
+      <path fill="#a92946" d="M4 8h2v1H4zM8 8h1v1H8zM11 8h1v1H11zM2 9h3v1H2zM21 9h1v1H21z"/>
+      <path fill="#324247" d="M27 8h1v1H27zM26 9h1v1H26zM25 10h1v1H25zM24 11h1v1H24z"/>
+      <path fill="#ffd779" d="M15 9h1v1H15zM22 10h1v1H22zM18 12h1v1H18zM20 12h1v2H20zM24 14h1v1H24zM15 18h1v1H15zM21 18h1v1H21zM22 19h1v1H22z"/>
+      <path fill="#573444" d="M17 12h1v1H17z"/>
+    </g>
+    <g id="face">
+      <path fill="#132440" d="M4 0h7v1H4zM3 1h1v1H3zM11 1h2v1H11zM2 2h1v1H2zM12 2h1v1H12zM1 3h1v2H1zM11 3h1v1H11zM13 3h1v1H13zM11 4h3v1H11zM0 5h1v1H0zM12 5h1v1H12zM0 6h3v1H0zM6 6h3v1H6zM11 6h2v1H11zM0 7h1v2H0zM4 7h2v1H4zM10 7h1v1H10zM12 7h1v1H12zM5 8h1v1H5zM11 8h1v1H11zM1 9h2v1H1zM10 9h1v1H10zM1 10h1v1H1zM9 10h2v1H9zM2 11h1v1H2zM5 11h2v1H5zM8 11h1v1H8zM3 12h5v1H3z"/>
+      <path fill="#ffd779" d="M4 1h2v1H4zM3 2h1v1H3zM8 2h2v1H8zM2 3h1v2H2zM6 3h3v1H6z"/>
+      <path fill="#d5a84c" d="M6 1h4v1H6zM4 2h2v1H4zM10 2h1v1H10zM3 3h2v1H3zM9 3h1v1H9zM3 4h1v1H3zM11 7h1v1H11zM3 9h1v1H3zM8 9h1v1H8z"/>
+      <path fill="#686043" d="M10 1h1v1H10zM11 2h1v1H11zM12 3h1v1H12zM5 4h1v1H5zM4 5h2v1H4zM8 5h2v1H8zM10 6h1v1H10zM10 8h1v1H10zM4 9h4v1H4zM8 10h1v1H8z"/>
+      <path fill="#998451" d="M6 2h2v1H6zM5 3h1v1H5zM4 4h1v1H4zM6 4h4v1H6zM6 5h2v1H6zM3 6h3v1H3zM9 6h1v1H9zM2 8h3v1H2zM6 8h3v1H6zM3 10h2v1H3z"/>
+      <path fill="#324247" d="M10 3h1v2H10zM1 5h3v1H1zM10 5h2v1H10zM1 8h1v1H1zM9 8h1v2H9zM2 10h1v1H2zM5 10h3v1H5zM3 11h2v1H3zM7 11h1v1H7z"/>
+      <path fill="#f2ffe1" d="M1 7h1v1H1zM9 7h1v1H9z"/>
+      <path fill="#6effeb" d="M2 7h2v1H2zM6 7h3v1H6z"/>
+    </g>
+    <g id="joint">
+      <path fill="#132440" d="M3 0h6v1H3zM2 1h1v1H2zM9 1h2v1H9zM1 2h1v1H1zM11 2h1v6H11zM0 3h1v5H0zM5 4h3v1H5zM4 5h2v1H4zM7 5h1v2H7zM4 6h1v1H4zM1 8h1v2H1zM9 8h2v1H9zM9 9h1v1H9zM2 10h2v1H2zM7 10h2v1H7zM4 11h3v1H4z"/>
+      <path fill="#ffd779" d="M3 1h2v1H3zM2 2h1v1H2zM1 3h1v2H1zM6 5h1v1H6z"/>
+      <path fill="#d5a84c" d="M5 1h2v1H5zM3 2h4v1H3zM2 3h1v2H2zM1 5h1v1H1zM5 6h2v1H5z"/>
+      <path fill="#686043" d="M7 1h2v1H7zM9 2h1v1H9zM6 3h3v1H6zM10 3h1v1H10zM3 4h2v1H3zM8 4h1v4H8zM2 5h1v1H2zM10 5h1v1H10zM1 6h2v1H1zM1 7h1v1H1zM3 7h1v1H3zM10 7h1v1H10zM2 8h1v1H2zM4 8h4v1H4zM3 9h2v1H3z"/>
+      <path fill="#998451" d="M7 2h2v1H7zM3 3h3v1H3zM9 3h1v2H9zM3 5h1v2H3zM9 6h1v1H9zM4 7h4v1H4z"/>
+      <path fill="#324247" d="M10 2h1v1H10zM10 4h1v1H10zM9 5h1v1H9zM10 6h1v1H10zM2 7h1v1H2zM9 7h1v1H9zM3 8h1v1H3zM8 8h1v1H8zM2 9h1v1H2zM5 9h4v1H5zM4 10h3v1H4z"/>
+    </g>
+    <g id="leg">
+      <path fill="#132440" d="M3 0h7v1H3zM2 1h1v1H2zM10 1h1v1H10zM1 2h1v2H1zM11 2h1v2H11zM2 4h1v1H2zM10 4h1v4H10zM1 5h1v1H1zM0 6h1v2H0zM1 8h1v1H1zM9 8h2v1H9zM1 9h2v1H1zM10 9h1v3H10zM1 10h1v1H1zM0 11h1v3H0zM11 12h1v2H11zM0 14h12v1H0z"/>
+      <path fill="#686043" d="M3 1h2v1H3zM2 2h1v2H2zM7 2h2v1H7zM8 3h2v1H8zM4 4h1v1H4zM7 4h2v1H7zM9 5h1v1H9zM6 6h3v1H6zM1 7h3v1H1zM8 7h1v2H8zM3 8h1v1H3zM4 9h1v1H4zM2 10h1v1H2zM6 10h2v1H6zM4 11h1v1H4zM7 11h2v1H7zM5 12h3v1H5zM9 12h1v1H9z"/>
+      <path fill="#d5a84c" d="M5 1h1v1H5zM3 5h4v1H3zM2 6h1v1H2zM3 11h1v1H3z"/>
+      <path fill="#998451" d="M6 1h2v1H6zM3 2h4v1H3zM5 4h2v1H5zM7 5h2v1H7zM3 6h3v1H3zM5 9h3v1H5zM3 10h3v1H3zM5 11h2v1H5zM2 12h3v1H2z"/>
+      <path fill="#324247" d="M8 1h2v1H8zM9 2h2v1H9zM3 3h5v1H3zM10 3h1v1H10zM3 4h1v1H3zM9 4h1v1H9zM9 6h1v2H9zM4 7h4v2H4zM2 8h1v1H2zM3 9h1v1H3zM8 9h2v2H8zM9 11h1v1H9zM8 12h1v1H8zM10 12h1v1H10zM1 13h10v1H1z"/>
+      <path fill="#ffd779" d="M2 5h1v1H2zM1 6h1v1H1zM1 11h2v1H1zM1 12h1v1H1z"/>
+    </g>
+    <g id="hand">
+      <path fill="#132440" d="M2 0h6v1H2zM1 1h1v1H1zM8 1h1v1H8zM0 2h1v3H0zM9 2h1v3H9zM0 5h2v1H0zM8 5h2v1H8zM1 6h1v1H1zM8 6h1v1H8zM2 7h6v1H2z"/>
+      <path fill="#ffd779" d="M2 1h3v1H2zM1 2h1v1H1z"/>
+      <path fill="#686043" d="M5 1h1v1H5zM8 2h1v2H8zM2 3h2v1H2zM6 3h1v1H6zM2 4h3v1H2zM6 4h3v1H6zM5 5h2v1H5zM3 6h4v1H3z"/>
+      <path fill="#d5a84c" d="M6 1h2v1H6zM2 2h2v1H2zM6 2h1v1H6z"/>
+      <path fill="#998451" d="M4 2h2v2H4zM7 2h1v2H7zM1 3h1v1H1zM2 5h3v1H2z"/>
+      <path fill="#324247" d="M1 4h1v1H1zM5 4h1v1H5zM7 5h1v2H7zM2 6h1v1H2z"/>
+    </g>
+    <g id="plate">
+      <path fill="#132440" d="M3 0h16v1H3zM2 1h1v1H2zM18 1h2v1H18zM1 2h1v1H1zM19 2h2v1H19zM0 3h1v4H0zM21 3h1v4H21zM9 5h1v1H9zM12 5h1v1H12zM7 6h2v1H7zM13 6h2v1H13zM1 7h1v2H1zM7 7h1v1H7zM14 7h1v1H14zM19 7h2v1H19zM8 8h1v1H8zM13 8h1v1H13zM18 8h1v1H18zM21 8h1v1H21zM2 9h1v1H2zM9 9h1v1H9zM12 9h1v1H12zM17 9h1v1H17zM20 9h1v1H20zM2 10h2v1H2zM9 10h4v1H9zM19 10h1v1H19zM3 11h2v1H3zM18 11h1v2H18zM3 12h1v1H3zM16 12h1v1H16zM4 13h1v1H4zM8 13h4v1H8zM16 13h2v1H16zM5 14h1v1H5zM16 14h1v1H16zM5 15h3v1H5zM14 15h3v1H14zM7 16h8v1H7z"/>
+      <path fill="#ffd779" d="M3 1h4v1H3zM12 1h1v1H12zM2 2h2v1H2zM1 3h1v2H1z"/>
+      <path fill="#d5a84c" d="M7 1h2v1H7zM13 1h4v1H13zM4 2h1v1H4zM2 3h2v1H2z"/>
+      <path fill="#998451" d="M9 1h3v1H9zM5 2h5v1H5zM12 2h3v1H12zM4 3h3v1H4zM9 3h6v1H9zM4 4h5v1H4zM14 4h2v1H14zM2 5h4v1H2zM15 5h3v1H15zM4 6h1v2H4zM5 8h1v1H5zM9 11h2v1H9zM11 12h1v1H11z"/>
+      <path fill="#324247" d="M17 1h1v1H17zM18 2h1v1H18zM18 3h2v1H18zM9 4h5v1H9zM19 4h1v1H19zM8 5h1v1H8zM10 5h2v1H10zM13 5h1v1H13zM20 5h1v1H20zM1 6h1v1H1zM6 6h1v1H6zM15 6h1v1H15zM19 6h2v1H19zM2 7h1v1H2zM5 7h1v1H5zM17 7h2v1H17zM2 8h2v1H2zM6 8h1v1H6zM16 8h2v1H16zM20 8h1v1H20zM3 9h5v1H3zM14 9h3v1H14zM19 9h1v1H19zM4 10h3v1H4zM8 10h1v2H8zM13 10h1v1H13zM15 10h4v1H15zM5 11h1v1H5zM13 11h2v1H13zM16 11h2v1H16zM5 12h3v1H5zM12 12h4v1H12zM17 12h1v1H17zM5 13h2v1H5zM12 13h1v1H12zM14 13h2v1H14zM6 14h1v1H6zM10 14h1v1H10zM8 15h6v1H8z"/>
+      <path fill="#686043" d="M10 2h2v1H10zM15 2h3v2H15zM7 3h2v1H7zM20 3h1v2H20zM2 4h2v1H2zM16 4h3v1H16zM1 5h1v1H1zM6 5h2v1H6zM14 5h1v1H14zM18 5h2v1H18zM2 6h2v1H2zM5 6h1v1H5zM16 6h3v1H16zM3 7h1v1H3zM6 7h1v1H6zM15 7h2v1H15zM4 8h1v1H4zM7 8h1v1H7zM14 8h2v1H14zM19 8h1v1H19zM8 9h1v1H8zM13 9h1v1H13zM18 9h1v1H18zM7 10h1v1H7zM14 10h1v1H14zM6 11h2v1H6zM11 11h2v1H11zM15 11h1v1H15zM4 12h1v1H4zM8 12h3v1H8zM7 13h1v1H7zM13 13h1v1H13zM7 14h3v1H7zM11 14h5v1H11z"/>
+      <path fill="#6effeb" d="M9 6h4v1H9zM8 7h6v1H8zM9 8h4v1H9zM10 9h2v1H10z"/>
+    </g>
+    <g id="hammer">
+      <path fill="#132440" d="M1 0h17v1H1zM0 1h1v8H0zM17 1h2v1H17zM18 2h1v6H18zM3 3h1v1H3zM8 4h1v1H8zM6 5h2v1H6zM9 5h1v2H9zM7 6h1v1H7zM17 8h2v1H17zM1 9h2v1H1zM15 9h3v1H15zM3 10h12v1H3z"/>
+      <path fill="#ffd779" d="M1 1h3v1H1zM8 1h4v1H8zM16 1h1v1H16zM1 2h1v5H1z"/>
+      <path fill="#d5a84c" d="M4 1h4v1H4zM12 1h4v1H12zM2 2h2v1H2zM15 2h1v1H15zM2 4h1v3H2zM1 7h1v1H1z"/>
+      <path fill="#998451" d="M4 2h3v1H4zM8 2h7v1H8zM4 3h2v1H4zM9 3h1v1H9zM11 3h3v1H11zM3 8h5v1H3zM10 8h6v1H10z"/>
+      <path fill="#686043" d="M7 2h1v1H7zM17 2h1v6H17zM2 3h1v1H2zM6 3h1v1H6zM10 3h1v1H10zM14 3h1v2H14zM3 4h2v1H3zM9 4h2v1H9zM3 5h1v2H3zM13 5h2v2H13zM6 6h1v1H6zM2 7h3v1H2zM8 7h3v1H8zM14 7h2v1H14zM1 8h2v1H1zM8 8h2v1H8z"/>
+      <path fill="#324247" d="M16 2h1v1H16zM7 3h2v1H7zM15 3h2v4H15zM5 4h3v1H5zM11 4h3v1H11zM4 5h2v2H4zM10 5h3v2H10zM5 7h3v1H5zM11 7h3v1H11zM16 7h1v2H16zM3 9h12v1H3z"/>
+      <path fill="#6effeb" d="M8 5h1v2H8z"/>
+    </g>
+    <g id="isle">
+      <path fill="#77dec0" d="M0 0h96v64H0z"/>
+      <path fill="#96ecc9" d="M0 10h96v42H0z"/>
+      <path fill="#b8f6cd" d="M0 23h96v22H0z"/>
+      <path fill="#e2fed3" d="M0 30h96v8H0z"/>
+      <path fill="#c9faca" d="M0 11h8V9h4V7h5V6h5v1h5v3h6v1h4v2H12v1H0zM85 19h5v-2h6v4H77v-1h8zM32 16h10v1H32z"/>
+      <path fill="#84d3b5" d="M0 36h9v-2h7v-3h3v-2h6v-2h4v1h6v3h5v3h7v-2h4v-1h5v-4h9v2h6v1h8v4h17v18H0z"/>
+      <path fill="#5bb7a6" d="M0 32h11v2h7v2h4v2h7V22h1v-4h2v4h1v15h5v-4h4v-4h2v-2h3v-3h2v4h1v2h4v12h15v-6h5v-1h4V25h2v-2h4v2h2v10h10v17H0z"/>
+      <path fill="#3d9593" d="M0 29h4v9h9v3h8v1h3v8h3v-9h8v-2h3v-1h11v4h12v4h14v-3h5v-3h16v13H0z"/>
+      <path fill="#35838a" d="M0 1h11v3h5v5h-4v2h-2v2H8v3H6v24H0zM96 9H86v5h-3v2h4v5h2v25h7z"/>
+      <path fill="#236477" d="M0 3h11v2h2v3H7v3H4v4H0zM88 15h8v2h-7zM1 19h4v5H1zM1 26h5v3H0zM90 28h6v4h-6z"/>
+      <path fill="#72bf87" d="M0 0h13v1h3v7h-2v-4H9v2H7v2H6V5H2v3H0zM85 8h11v2h-4v2h-3v-1h-2v4h-2z"/>
+      <path fill="#256579" d="M0 39h4v5h5v-2h4v3h5v3h7v-3h5v3h5v-3h10v3h4v-4h4v2h7v3h19v-4h5v-2h5v-5h7v14H0z"/>
+      <path fill="#23425c" d="M0 52h96v12H0z"/>
+      <path fill="#3d6c78" d="M0 54h10v5H0zM11 54h19v5H11zM32 54h14v5H32zM48 54h19v5H48zM69 54h14v5H69zM85 54h11v5H85zM4 60h18v4H4zM24 60h18v4H24zM44 60h11v4H44zM57 60h14v4H57zM74 60h21v4H74z"/>
+      <path fill="#22606a" d="M0 53h96v3H0zM0 58h4v6H0zM49 59h6v5h-4v-3h-2z"/>
+      <path fill="#6fb87b" d="M0 49h2v2h3v-1h2v1h32v-2h2v2h43v-1h4v-2h2v3h3v-2h3v5h-6v4h-2v-2h-3v7h-2v-9H57v2h-4v-2H17v3h-2v3h-2v-6H4v2H0z"/>
+      <path fill="#d2ea86" d="M0 51h96v1H0zM86 53h2v2h-2zM3 49h2v1H3zM93 47h2v2h-2zM15 54h2v2h-2z"/>
+    </g>
+    <g id="actor">
+      <path fill="#132a42" d="M8 51h20v2H8z"/>
+      <use xlink:href="#hero" x="1" y="31"/>
+    </g>
+    <g id="feet">
+      <path fill="#132a42" d="M42 51h42v2H42zM51 31h21v9h7v6H64v-6h-7v4h-8V34h2z"/>
+      <use xlink:href="#leg" x="46" y="37"/>
+      <use xlink:href="#leg" transform="translate(79 37) scale(-1 1)"/>
+      <path fill="#75643d" d="M54 36h6v4h-6zm12 0h6v3h-6z"/>
+    </g>
+  </defs>
+  <rect width="960" height="388" fill="#111b30"/>
+  <path fill="#293955" d="M0 0h960v5H0zM0 383h960v5H0z"/>
+  <path stroke="#ffbd74" fill="none" stroke-width="4" d="M26 63V42h27M283 42h27v21"/>
+  <path stroke="#6fe6c5" fill="none" stroke-width="4" d="M338 63V42h158M776 42h158v21"/>
+  <g font-size="31" font-weight="700">
+    <text x="168" y="53" fill="#ffc57c">R3 到此为止</text>
+    <text x="636" y="53" fill="#74e8ca">R4 补上这两步</text>
+  </g>
+  <!-- 挥击落地 -->
+  <g transform="translate(24 78)">
+    <g transform="scale(3)" shape-rendering="crispEdges">
+      <use xlink:href="#isle"/>
+      <use xlink:href="#actor"/>
+      <path stroke="#fff0b8" fill="none" stroke-width="2" d="M29 37l-2 -8v-8l4 -8 6 -6M32 37l-1 -8 2 -8 3 -5"/>
+      <use xlink:href="#feet" transform="translate(-1 0)"/>
+      <path fill="#152841" d="M43 34h9v-6h21v5H57v5h-7v4h-8z"/>
+      <use xlink:href="#joint" x="40" y="27"/>
+      <use xlink:href="#plate" transform="translate(50 25) scale(1 .86)"/>
+      <use xlink:href="#face" x="45" y="18"/>
+      <use xlink:href="#joint" x="63" y="23"/>
+      <path fill="#12223c" d="M68 32v6h-5v3H49v-8h8v-3h9v-1z"/>
+      <path fill="#a08a54" d="M64 32v4h-6v2h-4v-3h4v-3z"/>
+      <path stroke="#142540" stroke-width="5" d="M37 44l23 -10"/>
+      <path stroke="#c99749" stroke-width="2" d="M37 44l23 -10"/>
+      <use xlink:href="#hand" x="40" y="36"/>
+      <use xlink:href="#hand" x="49" y="33"/>
+      <use xlink:href="#hammer" x="27" y="41"/>
+      <path fill="#ffec9c" d="M23 38l7 3h-3v2zM22 45l6 1v2zM30 35l4 5h-3zM46 49l6 -4 -3 4z"/>
+      <path fill="#fbfcce" d="M22 50h3v-2h2v1h3v3h-8zM42 51h3v-2h4v1h4v2H42zM25 42h2v2h-2z"/>
+    </g>
+    <text x="144" y="238" fill="#fff2da" font-size="35" font-weight="700">挥击落地</text>
+    <text x="144" y="279" fill="#ffbd74" font-size="29">本轮提示消失</text>
+  </g>
+  <!-- 敌人收步 -->
+  <g transform="translate(336 78)">
+    <g transform="scale(3)" shape-rendering="crispEdges">
+      <use xlink:href="#isle"/>
+      <use xlink:href="#actor"/>
+      <use xlink:href="#feet"/>
+      <path fill="#172642" d="M45 24h32v4H45zM43 30h9v7h-9zM73 25h6v12h-9v-8z"/>
+      <path fill="#938655" d="M74 30h3v5h-3z"/>
+      <use xlink:href="#joint" x="43" y="20"/>
+      <use xlink:href="#plate" x="51" y="21"/>
+      <use xlink:href="#face" x="53" y="12"/>
+      <use xlink:href="#joint" x="68" y="20"/>
+      <use xlink:href="#hand" x="70" y="32"/>
+      <path stroke="#142540" stroke-width="5" d="M38 44l15 -16"/>
+      <path stroke="#d29842" stroke-width="2" d="M38 44l15 -16"/>
+      <use xlink:href="#hand" x="41" y="31"/>
+      <use xlink:href="#hammer" transform="translate(38 45) rotate(-28) scale(.86) translate(-9 -5)"/>
+    </g>
+    <text x="144" y="238" fill="#fff2da" font-size="35" font-weight="700">敌人收步</text>
+    <text x="144" y="279" fill="#6fe6c5" font-size="29">清除旧输入</text>
+  </g>
+  <!-- 再次举锤 -->
+  <g transform="translate(648 78)">
+    <g transform="scale(3)" shape-rendering="crispEdges">
+      <use xlink:href="#isle"/>
+      <use xlink:href="#actor"/>
+      <use xlink:href="#feet"/>
+      <path fill="none" stroke="#172642" stroke-width="9" d="M51 26L41 20l6 -6M72 25l-10 -5 -5 -9"/>
+      <path fill="none" stroke="#b28b53" stroke-width="5" d="M51 26L41 20l6 -6M72 25l-10 -5 -5 -9"/>
+      <use xlink:href="#joint" x="46" y="19"/>
+      <use xlink:href="#plate" x="53" y="20"/>
+      <use xlink:href="#face" x="55" y="13"/>
+      <use xlink:href="#joint" x="68" y="19"/>
+      <path stroke="#142540" stroke-width="5" d="M39 16l34 -11"/>
+      <path stroke="#eabc53" stroke-width="2" d="M39 16l34 -11"/>
+      <use xlink:href="#hand" x="43" y="9"/>
+      <use xlink:href="#hand" x="53" y="6"/>
+      <use xlink:href="#hammer" transform="translate(74 8) rotate(-20) translate(-9 -5)"/>
+      <path fill="#102640" d="M12 12h12v12h-4l-2 3 -2 -3h-4z"/>
+      <path fill="#ffdd77" d="M16 14h4v5h-4zM17 20h2v2h-2z"/>
+    </g>
+    <text x="144" y="238" fill="#fff2da" font-size="35" font-weight="700">再次举锤</text>
+    <text x="144" y="279" fill="#6fe6c5" font-size="29">玩家可以重试</text>
+  </g>
+  <path fill="#7e91b4" d="M312 316h14v-7l13 11 -13 11v-7H312zM624 316h14v-7l13 11 -13 11v-7H624z"/>
+</svg>
