@@ -1,21 +1,21 @@
 # GameCrewKit
 
-用多个 Codex 线程一起做游戏。你当制作人，AI 项目负责人带队。
+**GameCrewKit 是一套让多个 Codex 线程分工做游戏的本地协作工具。** 你在一个对话里提需求。经你授权，AI 项目负责人安排同一项目里的其他线程设计关卡、写代码、画素材、做测试，再把试玩入口和结果交给你。
 
-**[下载 Win64](https://github.com/elaina42ash/GameCrewKit/releases/latest/download/GameCrewKit-Windows-x64.zip)** · **[复制提示词](#复制提示词)** · [接入卡](TEAM.md) · [手册](Playbook/README.md)
+- [**Playbook · 团队手册**](Playbook/README.md) 写清谁来做、谁来验、什么时候找你拍板。手册也可以单独用。
+- [**Hub · 命令行工具**](Hub/README.md) 让同一台电脑上的线程共用任务、消息和交付记录。测试能查到该验哪一版，你不用在几个对话之间来回传话。
+
+**[下载 Win64](https://github.com/elaina42ash/GameCrewKit/releases/latest/download/GameCrewKit-Windows-x64.zip)** · **[复制提示词](#复制提示词)** · [架构](#技术架构) · [目录](#仓库结构)
 
 ![傍晚的游戏工作室，画师在拆解举锤动作，同伴正在试这一关。](docs/images/studio.png)
 
-**关卡策划交了 R4，测试怎么还在看 R3？**
+**「巨像第二次举锤，我按了空格，怎么还是挨了一下？」**
 
-你可能得切三次窗口才能答上来。先找策划交的文件，再问主策划这版过没过，最后回到测试那边，看他手里到底是哪一份。
+负责人可以先让测试复现，再把操作步骤交给程序排查。如果按键一直有效，只是举锤动作让人误判了时机，接下来就该找策划和美术一起看。
 
-我们做游戏时有过一张挺尴尬的分工表。项目负责人那一栏写着「游戏设计、决策、美术、三维表现、界面、整合与交付」。后来把活儿分出去了，制作人又忙着在几个线程之间传话。我们给这支队伍写了本手册，又做了个小工具。
+我们做游戏时有过一张挺尴尬的分工表。项目负责人那一栏写着「游戏设计、决策、美术、三维表现、界面、整合与交付」。后来把活儿分出去了，才发现交接本身也费时间。拿下面这关举个例子。
 
-- [**Playbook · 团队手册**](Playbook/README.md) 写清楚谁接活、谁验收、什么时候找你拍板。团队已经有自己的协作工具，也可以只用这本手册。
-- [**Hub · 本地协作工具**](Hub/README.md) 让同一台电脑上的线程共用一份工作记录。测试隔天回来，用 `next` 查待办，用 `artifact` 按版本找稿件。
-
-## 拿一关试试
+## 关卡策划交了 R4，测试怎么还在看 R3？
 
 第六章，玩家第一次遇到会蓄力的敌人。你给关卡策划留了句话。
 
@@ -248,8 +248,55 @@
 
 想自己写委托，可以从[制作人首次委托](Playbook/README.md#制作人首次委托)里选出需要的权限。项目里已有的授权和分工以实际记录为准。
 
-**已经在用 Hub？** 保留项目 ID、数据目录和成员绑定，先查 `whoami` 和 `next --brief`。从旧版切换时请看[接续说明](Hub/README.md#已有项目接续)。
+## 技术架构
 
-**运行环境**　Hub 是命令行工具，Windows x64 包自带 .NET 和 SQLite，无需服务器或引擎插件。Hub 只在本机保存协作记录，读不到其他线程的聊天内容。真实线程由获得授权的成员在 Codex 里创建或唤醒。
+**Codex 运行线程，Hub 共享工作记录。** 各线程按需调用命令行工具 `dth.exe`。Hub 从 `CODEX_THREAD_ID` 识别当前线程，处理完本次命令后退出。它用 C# 和 .NET 10 编写，通过 `Microsoft.Data.Sqlite` 读写本机的 SQLite 数据库。整个套件运行在游戏工程之外，无需部署服务器或安装引擎插件。
 
-[工作交接](Playbook/Handoff.md) · [审查与验收](Playbook/Acceptance.md) · [源码构建](Hub/ENGINEERING.md) · [MIT 许可](LICENSE) · [第三方组件](THIRD-PARTY.md)
+![顾言提交 R4，唐宁验收，周澄查待办。三个 Codex 线程分别调用 dth.exe 并取得 JSON。命令行入口组合线程适配器、协作规则和 SQLite 存储。](docs/images/architecture.svg)
+
+### 一份关卡稿怎样交到测试手里
+
+1. **顾言交稿。** 用 `publish` 登记 R4，再用 `task submit` 指定这次交验的版本。Hub 保存文件位置、版本和可选的指纹，原稿留在游戏项目里。
+2. **唐宁验收。** 用 `next` 找到待验的 R4，打开原件检查。执行 `task approve` 时，Hub 核对验收人和任务版本。最后一项前置任务通过后，同一笔事务把复核任务从 `blocked` 改成 `ready`。
+3. **周澄接手。** 用 `next --brief` 查到待办，领取任务后用 `artifact` 查指定版本。若她的线程已空闲，需要由获授权的成员通过 Codex 提醒她。Hub 不会自行唤醒线程。
+
+### 源码模块与依赖
+
+`Cli` 直接引用其余三个工程。`Adapters.Codex` 和 `Storage.Sqlite` 各自只引用 `Core`。`Core` 自己定义 `IHubDataStorage` 等接口，可以独立于 Codex 和 SQLite 编译。
+
+| 模块 | 负责什么 |
+|---|---|
+| [`Cli`](https://github.com/elaina42ash/GameCrewKit/tree/main/Hub/src/DevelopmentTeamHub.Cli) | 解析命令，选定工作空间，装配模块。事务提交后返回 JSON |
+| [`Adapters.Codex`](https://github.com/elaina42ash/GameCrewKit/tree/main/Hub/src/DevelopmentTeamHub.Adapters.Codex) | 从宿主读取当前线程编号，不读取聊天内容 |
+| [`Core`](https://github.com/elaina42ash/GameCrewKit/tree/main/Hub/src/DevelopmentTeamHub.Core) | 处理成员身份、派工、消息、任务依赖与验收 |
+| [`Storage.Sqlite`](https://github.com/elaina42ash/GameCrewKit/tree/main/Hub/src/DevelopmentTeamHub.Storage.Sqlite) | 实现存储接口，用事务读写本机的 `hub.db` |
+
+**协作记录留在本机。** 团队用 `DTH_WORKSPACE` 指定项目，用 `DTH_HOME` 指定数据根目录。默认位置是 `%LOCALAPPDATA%\DevelopmentTeamHub`。接手旧项目时先核对原数据位置，再用 `whoami` 和 `next --brief` 查身份和待办。详见[已有项目接续](Hub/README.md#已有项目接续)。
+
+## 仓库结构
+
+**[Windows x64 即用包](https://github.com/elaina42ash/GameCrewKit/releases/latest)** 解压后就能用。把根目录下的 [TEAM.md](TEAM.md) 路径发给负责人。`bin` 目录里有 `dth.exe`、.NET 运行时和 SQLite，使用时保留整个目录。运行上面的演示需要 PowerShell 7。
+
+**从源码构建**需要 .NET 10 SDK。用 `GameCrewKit.sln` 打开解决方案，目标框架统一写在 `Directory.Build.props` 里。四个模块的工程名都保留了 `DevelopmentTeamHub.` 前缀，方便原有项目继续引用。
+
+```text
+GameCrewKit/
+├─ TEAM.md           线程入口
+├─ Playbook/         团队手册
+├─ Hub/
+│  ├─ README.md      接入说明
+│  ├─ OPERATIONS.md  命令示例
+│  ├─ ENGINEERING.md 构建步骤
+│  ├─ src/           四个模块
+│  └─ tests/         回归测试
+├─ examples/
+│  ├─ Demo.ps1       演示脚本
+│  └─ encounter/     关卡样稿
+├─ docs/images/      首页配图
+├─ tools/            打包脚本
+└─ GameCrewKit.sln   解决方案
+```
+
+[模块源码](https://github.com/elaina42ash/GameCrewKit/tree/main/Hub/src) · [多进程测试](https://github.com/elaina42ash/GameCrewKit/tree/main/Hub/tests) · [构建指南](Hub/ENGINEERING.md) · [打包脚本](https://github.com/elaina42ash/GameCrewKit/blob/main/tools/BuildWindows.ps1)
+
+[工作交接](Playbook/Handoff.md) · [审查与验收](Playbook/Acceptance.md) · [MIT 许可](LICENSE) · [第三方组件](THIRD-PARTY.md)

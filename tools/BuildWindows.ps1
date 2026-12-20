@@ -49,6 +49,7 @@ try {
         'README.md'
         'docs/images/studio.png'
         'docs/images/crew.svg'
+        'docs/images/architecture.svg'
         'docs/images/retry.svg'
         'TEAM.md'
         'THIRD-PARTY.md'
