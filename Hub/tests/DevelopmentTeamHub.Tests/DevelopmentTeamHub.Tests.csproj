@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/DevelopmentTeamHub.Cli/DevelopmentTeamHub.Cli.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/DevelopmentTeamHub.Core/DevelopmentTeamHub.Core.csproj" />
+  </ItemGroup>
+</Project>

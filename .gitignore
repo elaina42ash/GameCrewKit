@@ -1,0 +1,21 @@
+**/bin/
+**/obj/
+**/.hub/
+.vs/
+.idea/
+*.user
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+# Windows 忽略大小写，保留 SQLite 存储项目及随包许可证。
+!/Hub/src/DevelopmentTeamHub.Storage.Sqlite/
+!/licenses/Microsoft.Data.Sqlite-LICENSE.txt
+# 只忽略根目录的构建输出，保留 Core 下的 Artifacts 源码。
+/artifacts/
+Delivery/
+.local/
+TestResults/
+*.zip
+.env
+.DS_Store

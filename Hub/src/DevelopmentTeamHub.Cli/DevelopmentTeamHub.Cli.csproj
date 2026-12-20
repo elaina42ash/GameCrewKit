@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>dth</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DevelopmentTeamHub.Core/DevelopmentTeamHub.Core.csproj" />
+    <ProjectReference Include="../DevelopmentTeamHub.Storage.Sqlite/DevelopmentTeamHub.Storage.Sqlite.csproj" />
+    <ProjectReference Include="../DevelopmentTeamHub.Adapters.Codex/DevelopmentTeamHub.Adapters.Codex.csproj" />
+  </ItemGroup>
+</Project>
