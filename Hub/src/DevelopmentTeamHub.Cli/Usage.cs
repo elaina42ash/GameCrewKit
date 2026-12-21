@@ -31,12 +31,24 @@ internal static class Usage
           dth org retire MEMBER --check CHECK --note 依据
           直属负责人派工和改派。上级可检查，执行成员通过工作请求提出新需求。
 
+        推理强度（管理空间）
+          全员禁用 ultra。制作人在独立本机终端指定顶层负责人，可选 low、medium、high、xhigh、max。
+          dth effort designate ROOT --workspace PROJECT --effort max
+          只有直属负责人可以调整下属，所有下属仅可使用 low、medium、high。
+          dth effort set MEMBER --effort LEVEL [--task T --version N] [--key K]
+          dth effort clear MEMBER [--task T --version N] [--key K]
+          dth effort show MEMBER [--task T]    dth effort history MEMBER
+          dth effort prepare MEMBER [--effort LEVEL]    首次创建必须指定，换线程接续已有常规配置
+          dth effort dispatch MEMBER --session 目标线程 [--task T --version N]
+          dth effort report --request 请求流水号 --status matched|mismatch --note 核对依据 [--key K]
+          prepare 和 dispatch 只生成这一次的宿主参数。未核实时保持 unverified，不要将 notified 当作核对。
+
         工作请求与转交
           dth request create R --title 问题 [--note 原始证据] [--to 处理人]
           dth request list    dth request show R
           dth request forward R --version N --to 处理人 --note 理由
           dth request resolve R --version N --note 答复    dth request decline R --version N --note 理由
-          dth request assign R --version N --task T --to 成员 --note 依据 [--title 范围] [--reviewer 验收人] [--depends 任务]
+          dth request assign R --version N --task T --to 成员 --note 依据 [--title 范围] [--reviewer 验收人] [--depends 任务] [--effort LEVEL]
           自由空间显式指定处理人。管理空间默认交直属负责人。next 中 decisions 列本人待决定和待会签项。
 
         限定直联
@@ -62,7 +74,7 @@ internal static class Usage
           本工具不会发送外部消息、创建真实会话、代替用户授权或自动开启新回合。
 
         协作与交接
-          dth task create T --title 说明 --to art [--reviewer qa] [--depends 前置编号]
+          dth task create T --title 说明 --to art [--reviewer qa] [--depends 前置编号] [--effort LEVEL]
           dth tasks    dth task show T    dth task accept T --version N
           dth task submit T --version N [--artifact A --revision R] [--note 交付说明]
           dth task return T --version N --note 退回原因    dth task approve T --version N [--note 依据]

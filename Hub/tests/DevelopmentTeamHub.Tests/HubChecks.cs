@@ -13,7 +13,7 @@ internal static partial class HubChecks
     private static int passed;
 
     /// <summary>针对本地构建、发布目录或独立解压的 CLI 执行同一组场景。</summary>
-    /// <param name="args">常规验收指定一个入口，--managed 仅测管理场景。--compat 和 --compare 另接收原版及候选入口。</param>
+    /// <param name="args">常规验收指定一个入口，--managed 测管理场景，--effort 测档位。--effort-compat、--compat 和 --compare 接收原版及候选入口。</param>
     /// <returns>全部通过返回零，任何失败均返回非零。</returns>
     internal static async Task<int> Main(string[] args)
     {
@@ -24,6 +24,18 @@ internal static partial class HubChecks
             {
                 await CheckCompatibilityAsync(baseline, current);
                 Console.WriteLine($"PASS {passed} 项新旧入口兼容检查。");
+                return 0;
+            }
+            if (args is ["--effort-compat", var originalHub, var candidateHub])
+            {
+                await CheckEffortCompatibilityAsync(originalHub, candidateHub);
+                Console.WriteLine($"PASS {passed} 项强度扩展兼容检查。");
+                return 0;
+            }
+            if (args is ["--effort", var effort])
+            {
+                await CheckEffortAsync(effort);
+                Console.WriteLine($"PASS {passed} 项推理强度检查。");
                 return 0;
             }
             if (args is ["--managed", var managed])

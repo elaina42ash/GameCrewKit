@@ -68,6 +68,7 @@ internal static partial class HubChecks
         await CheckContactsAsync(box);
         await CheckDeliveryAsync(box);
         await CheckTransferAsync(entry);
+        await CheckEffortAsync(entry);
     }
 
     #endregion

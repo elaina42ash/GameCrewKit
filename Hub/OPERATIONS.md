@@ -4,6 +4,76 @@
 
 先选一种读法。**只想观察流程**，从 Windows 包根目录执行 `pwsh -NoProfile -File ./examples/Demo.ps1 -Managed`，脚本会自动准备和清理临时空间。**要在真实团队中操作**，先取得相应委托，按接入卡核对当前身份和工作空间，再选用相关步骤。
 
+## 推理强度与线程调度
+
+**全员禁用 Ultra。** 只有制作人明确指定的在任顶层 AI 项目负责人可使用 XHigh 或 Max。直属负责人给下级选择 Low、Medium 或 High，带队资格不提高上限。手册协作和自由空间遵守相同规则，由团队核对。以下命令用于已有的管理空间。
+
+示例沿用[接入卡](../TEAM.md)中的 `$dth`、`$project` 和数据根目录。源码构建后可在源码根目录设置 `$dth = (Resolve-Path './Hub/src/DevelopmentTeamHub.Cli/bin/Release/net10.0/dth.exe').Path`。请确认实际程序的 `help` 中有强度命令。示例中的成员、档位、线程和任务均须按实际委托替换。
+
+### 制作人指定顶层负责人
+
+先由制作人选择负责人的实际线程档位。管理空间已有顶层成员后，制作人在独立 PowerShell 终端中指定相同档位。使用与团队一致的 `DTH_HOME`，明确传入工作空间。不要在员工线程中删除或伪造 `CODEX_THREAD_ID`。
+
+```powershell
+# 制作人操作。lead 是本空间当前唯一在任的顶层负责人
+& $dth effort designate lead --workspace $project --effort max
+```
+
+顶层可选 `low`、`medium`、`high`、`xhigh`、`max`。命令记录决定，不改变 Codex 界面或当前回合。接替人需重新指定。顶层负责人也不能给自己运行 `effort set`。
+
+### 直属负责人分配档位
+
+下例由主策划为直属关卡策划 `level` 安排工作。新建前核实同一项目下的线程操作授权。已有成员跳过新建及邀请。
+
+```powershell
+# 创建前。仅准备首回合参数，不会建线程或邀请
+& $dth effort prepare level --effort medium
+
+# 已由获授权人员创建线程并核实实际编号后
+& $dth org invite level --session $levelThread
+# 等本人在目标线程完成 join，确认名册中的直属关系后再设置常规档位
+& $dth effort set level --effort medium
+& $dth effort show level
+```
+
+创建者将返回的 `result.parameters.thinking` 传给宿主 `create_thread`，另行提供已授权的目标项目、标题和正文。首回合参数不等于正式任职或持久设置。为已有成员准备接续线程时用 `effort prepare level`，不带新档位。实际换绑仍走[同一成员换线程](#同一成员换线程)。
+
+```powershell
+# 可在建单时指定临时档位。request assign 也接受 --effort
+& $dth task create retry --to level --title '复查第二次举锤的输入窗口' --effort high
+
+# 读取本次任务，实际执行前重新核对版本
+$work = (& $dth task show retry | ConvertFrom-Json).result.task
+& $dth effort show level --task retry
+& $dth effort dispatch level --session $levelThread --task retry --version $work.version
+```
+
+本例任务请求的 `thinking` 为 `high`。普通提醒不带任务参数，仍按常规的 `medium`。任务只有在 `ready` 或 `active` 时才可生成执行请求。生成参数不会代替接手或验收。
+
+```powershell
+# 下面是各自独立的操作，按需选择。任务变更后重新读取版本
+& $dth effort set level --task retry --version $work.version --effort low
+& $dth effort clear level --task retry --version $work.version
+& $dth effort dispatch level --session $levelThread
+& $dth effort history level
+```
+
+省略 `--task` 和 `--version` 时，`set` 或 `clear` 针对常规配置。查询的 `source` 可为 `producer`、`member`、`task` 或 `unset`。未设置时不生成可能继承高档位的请求。常规设置随成员换线程和调组保留。任务完成、改派或调组后原临时档位失效，正常退回返工仍按原承接关系处理。
+
+### 核对执行结果
+
+1. 检查退出码、`result.action`、目标会话和任务。联系已有线程时将本次 `result.parameters.threadId` 和 `result.parameters.thinking` 一起传给宿主 `send_message_to_thread`。转换后的线程编号不含内部的 `codex:` 前缀。不得只在正文里描述强度，或省略参数继承上次设置。
+2. 直属负责人可指定本次执行的任务。其他人仅在 `pending` 允许本人转达时生成普通提醒，不能附带任务、改档或扩大原联系权限。实际提醒成功后再按原流程使用 `notified`。任务切换、接替、重绑或设置变化后重新取得参数，不能复用旧 JSON。
+3. `prepare` 和 `dispatch` 返回 `verification = unverified`。只有原调度人拿到对应宿主回合的实际档位证据后，才可用返回的 `result.request.sequence` 登记比对。没有证据就保留未核实。若宿主不支持指定档位或结果不符，先报告主管，不省略档位重发。
+
+```powershell
+# 仅当实际回合已有可回查的证据时，由原调度人填写
+& $dth effort report --request $requestSequence --status matched --note $evidence
+& $dth effort history level
+```
+
+不一致时用 `mismatch`。历史中 `report.basis` 指向请求序号，`dispatch.basis` 指向配置序号。人工核对不会更改档位。配置、请求和回报可分别回查。`set`、`clear`、`report` 支持 `--key`。调度生成不允许重放。
+
 ## 管理模式实战
 
 第六章第一次教玩家打断蓄力。顾言要设计错过后的第二次机会，先向主管请求动作依据。他可以和苏禾核对线索，制作安排由两人的主管决定。测试工程师最后独立核对设计。这六个角色与[演示脚本](../examples/Demo.ps1)相同。
@@ -13,6 +83,8 @@
 演示数字只适用于这一组步骤。真实操作先用 `task show`、`request show` 或 `link show` 核对版本和依据。`--version` 是这条工作记录的当前版本，`--revision` 是交稿人登记的文件版本，二者各自独立。
 
 ### 组建团队
+
+下面的示例只展示 Hub 中的协作记录。实际创建或联系员工线程时，还要执行[推理强度与线程调度](#推理强度与线程调度)中的核对。示例脚本使用隔离身份，不会联系真实线程。
 
 ```powershell
 # 项目负责人林岚，仅在新的空空间初始化
@@ -383,7 +455,10 @@ $saved.notify
 | 3 | 存储或 I/O 问题 | 检查数据目录和磁盘，输出丢失时用相同请求号核实 |
 | 4 | 内部故障 | 保留最小复现步骤和脱敏诊断 |
 
-- `no_session` 表示当前 shell 未获得宿主会话标识。请在目标 Codex 线程执行，普通终端可用隔离演示。
+- `no_session` 表示当前 shell 未获得宿主会话标识。请在目标 Codex 线程执行员工命令。独立终端可用隔离演示和制作人指定命令。
+- `producer_only`、`not_root` 分别表示当前调用来自员工线程、目标不是现任顶层负责人。不要修改线程身份绕过检查。
+- `ultra_disabled`、`effort_limit`、`invalid_effort` 分别表示 Ultra 全员禁用、超出授权范围、档位未知或属于其他模式。失败保留原值。
+- `effort_unset` 表示缺少明确档位。请制作人或直属主管设置。`wrong_owner` 需核对当前承接人。`invalid_dispatch` 需核对原调度人及请求序号。`not_managed` 表示空间未启用组织管理。
 - `not_bound`、`workspace_missing`、`workspace_ambiguous` 分别表示没有当前绑定、空间不存在、同线程关联多个空间。核实实际项目标识和 DTH_HOME。
 - `mode_mismatch` 表示已有空间的模式与初始化参数不一致。`unsupported_schema` 表示当前入口不能读该布局。确认程序路径、项目 ID 和数据根目录，不要降低格式号或删除旧库。
 - `invitation_required`、`session_not_authorized` 表示新员工邀请或同人接续尚未与本线程匹配。请直属负责人核对代号和会话。

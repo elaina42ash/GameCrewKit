@@ -65,7 +65,7 @@ internal sealed partial class HubCommands
             "next" => input.Has("brief") || input.Has("after") ? NextBrief(limit) : Next(limit),
             "status" => new { members = data.GetMembers(), tasks = data.GetTasks(), pending = hub.Pending() },
             "tasks" => data.GetTasks(),
-            "task create" => hub.CreateWork(id, input.Need("title"), input.Need("to"), input.Optional("reviewer"), input.Many("depends")),
+            "task create" => CreateWork(),
             "task show" => ShowTask(id),
             "task reviewer" => hub.ChangeReviewer(id, input.Number("version"), input.Need("to"), input.Need("note")),
             "task accept" or "task submit" or "task return" or "task approve" or "task handoff" => ChangeTask(),
@@ -74,6 +74,7 @@ internal sealed partial class HubCommands
             "artifacts" => data.GetArtifacts(null),
             "subscribe" or "unsubscribe" => SetSubscription(),
             "subscriptions" => data.GetSubscriptions(actor),
+            _ when input.Name.StartsWith("effort ", StringComparison.Ordinal) => ExecuteEffort(),
             _ => ExecuteCoordination()
         };
     }

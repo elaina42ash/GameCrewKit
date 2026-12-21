@@ -8,6 +8,19 @@ internal static class HubSchema
     // 管理空间在旧客户端可读布局之外，避免旧写入路径忽略组织决定。
     internal const int MANAGED_FORMAT = 2;
 
+    // 首次写入强度流水时建立。prepare 早于加入名册，故目标代号不能依赖已存在的成员行。
+    internal const string EFFORT_ENTRIES = """
+        CREATE TABLE effort_entries (
+            seq INTEGER PRIMARY KEY, agent TEXT NOT NULL, operation TEXT NOT NULL, actor TEXT REFERENCES agents(id),
+            effort TEXT CHECK(effort IN ('low','medium','high','xhigh','max')),
+            task TEXT REFERENCES tasks(id), task_version INTEGER, org_version INTEGER NOT NULL,
+            session TEXT, basis INTEGER REFERENCES effort_entries(seq), observation TEXT, evidence TEXT, happened TEXT NOT NULL
+        );
+        CREATE INDEX effort_settings ON effort_entries(agent,task,seq)
+            WHERE operation IN ('producer','member','task');
+        CREATE INDEX effort_history ON effort_entries(agent,seq);
+        """;
+
     // 自由空间首次主动使用工作请求时按需创建。沿用 requests 表作为原有命令重放凭据。
     internal const string WORK_REQUESTS = """
         CREATE TABLE work_requests (

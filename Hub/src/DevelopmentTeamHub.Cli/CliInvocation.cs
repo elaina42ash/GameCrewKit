@@ -19,6 +19,14 @@ internal sealed class CliInvocation
     private static readonly Dictionary<string, string> OPTIONS = new(StringComparer.Ordinal)
     {
         ["init"] = "agent name role team managed",
+        ["effort designate"] = "effort",
+        ["effort set"] = "effort task version key",
+        ["effort clear"] = "task version key",
+        ["effort show"] = "task",
+        ["effort history"] = "",
+        ["effort prepare"] = "effort",
+        ["effort dispatch"] = "session task version",
+        ["effort report"] = "request status note key",
         ["org show"] = "",
         ["org history"] = "",
         ["org invite"] = "session manager key",
@@ -35,7 +43,7 @@ internal sealed class CliInvocation
         ["request forward"] = "version to note key",
         ["request decline"] = "version note key",
         ["request resolve"] = "version note key",
-        ["request assign"] = "version task to reviewer title note depends key",
+        ["request assign"] = "version task to reviewer title note depends effort key",
         ["link grant"] = "from to task scope until key",
         ["link approve"] = "version note key",
         ["link revoke"] = "version note key",
@@ -63,7 +71,7 @@ internal sealed class CliInvocation
         ["pending"] = "",
         ["notified"] = "to through session",
         ["tasks"] = "",
-        ["task create"] = "title to reviewer depends key",
+        ["task create"] = "title to reviewer depends effort key",
         ["task show"] = "",
         ["task accept"] = "version key",
         ["task submit"] = "version artifact revision note key",
@@ -89,6 +97,7 @@ internal sealed class CliInvocation
     /// <summary>确定命令是否需要打开写事务。纯查询不取得数据库写锁。</summary>
     internal bool Writes => Name is "init" or "join" or "rebind" or "leave" or "send" or "reply" or "read" or "ack"
         or "batch" or "notified" or "publish" or "subscribe" or "unsubscribe"
+        or "effort designate" or "effort set" or "effort clear" or "effort prepare" or "effort dispatch" or "effort report"
         or "org invite" or "org authorize" or "org cancel" or "org appoint" or "org move" or "org replace" or "org retire"
         or "request create" or "request forward" or "request decline" or "request resolve" or "request assign"
         or "link grant" or "link approve" or "link revoke"
@@ -106,13 +115,14 @@ internal sealed class CliInvocation
         // 1. 确认动作并区分对象编号和值，不扩展文件路径和转义内容。
         var offset = 0;
         Name = args[offset++];
-        if (Name is "task" or "org" or "request" or "link" && args.Length > offset) Name += " " + args[offset++];
+        if (Name is "task" or "org" or "request" or "link" or "effort" && args.Length > offset) Name += " " + args[offset++];
         if (!OPTIONS.TryGetValue(Name, out var allowed))
             throw Usage($"未知命令 {Name}。运行 dth help 查看用法。");
         if (Name is "reply" or "show" or "read" or "ack" or "publish" or "artifact" or "subscribe" or "unsubscribe"
             or "org invite" or "org authorize" or "org cancel" or "org impact" or "org appoint" or "org move" or "org replace" or "org retire"
             or "request create" or "request show" or "request forward" or "request decline" or "request resolve" or "request assign"
             or "link grant" or "link approve" or "link revoke" or "link show"
+            or "effort designate" or "effort set" or "effort clear" or "effort show" or "effort history" or "effort prepare" or "effort dispatch"
             || Name.StartsWith("task ", StringComparison.Ordinal))
         {
             if (offset == args.Length || args[offset].StartsWith("--", StringComparison.Ordinal)

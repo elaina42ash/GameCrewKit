@@ -20,4 +20,12 @@ public sealed class CodexSessionProvider : ISessionProvider
     /// <returns>带平台前缀的会话标识。</returns>
     public static string Normalize(string value) => value.StartsWith("codex:", StringComparison.Ordinal)
         ? value : "codex:" + value;
+
+    /// <summary>制作人命令只能从独立终端进入，共享系统账号的本地进程仍须互信。</summary>
+    public static void RequireProducerTerminal()
+    {
+        // 1. 明确拒绝已有宿主身份的调用，不能通过命令行开关让 AI 冒充制作人。
+        if (Environment.GetEnvironmentVariable("CODEX_THREAD_ID") is not null)
+            throw new HubException("producer_only", "请由制作人在独立本机终端操作，AI 线程不能指定顶层档位。");
+    }
 }

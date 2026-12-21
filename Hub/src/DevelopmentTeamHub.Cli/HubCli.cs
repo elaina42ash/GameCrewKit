@@ -37,15 +37,21 @@ internal static class HubCli
         {
             // 1. 会话和空间分别确定。初始登记必须提供负责人核实的空间标识。
             var input = new CliInvocation(args);
-            var session = new CodexSessionProvider().GetSession();
             var home = GetHome();
+            if (input.Name == "effort designate")
+            {
+                // 2. 制作人没有员工会话，单独处理，不能进入其他命令的身份或重放路径。
+                Console.WriteLine(DesignateEffort(home, input));
+                return 0;
+            }
+            var session = new CodexSessionProvider().GetSession();
             var workspace = input.Optional("workspace") ?? Environment.GetEnvironmentVariable("DTH_WORKSPACE");
             if (string.IsNullOrWhiteSpace(workspace))
             {
                 if (input.Name is "init" or "join" or "rebind") throw CliInvocation.Usage("登记时请指定 --workspace 项目标识。");
                 workspace = SqliteHubDataStorage.Locate(home, session);
             }
-            // 2. 等待时每次独立读取，绝不持事务睡眠。
+            // 3. 等待时每次独立读取，绝不持事务睡眠。
             var response = input.Name == "wait"
                 ? Wait(home, workspace, session, input)
                 : Run(home, workspace, session, input);
@@ -92,6 +98,25 @@ internal static class HubCli
     #endregion
 
     #region 一次性事务与幂等提交
+
+    /// <summary>制作人从独立本机终端明确指定工作空间和顶层成员，正常线程无法使用此入口。</summary>
+    /// <param name="home">团队的数据根目录。</param>
+    /// <param name="input">只接受指定命令的显式参数。</param>
+    /// <returns>事务已提交的制作人决定，未执行外部操作。</returns>
+    private static string DesignateEffort(string home, CliInvocation input)
+    {
+        // 1. 此入口不根据环境默认空间或旧线程猜测授权目标。
+        CodexSessionProvider.RequireProducerTerminal();
+        var workspace = input.Need("workspace");
+        using var data = SqliteHubDataStorage.Open(home, workspace, true, false);
+        var result = new HubSystem(data, string.Empty).DesignateEffort(input.Id, input.Need("effort"));
+
+        // 2. 保持员工命令的返回结构，制作人没有员工代号，也没有代发提醒。
+        var response = JsonSerializer.Serialize(new { ok = true, workspace, actor = (string?)null,
+            replayed = false, result, notify = Array.Empty<NotificationSnapshot>() }, JSON);
+        data.Commit();
+        return response;
+    }
 
     /// <summary>在一次事务内核实身份、执行业务、记录重放信息和取得通知建议。</summary>
     /// <param name="home">数据目录。</param>

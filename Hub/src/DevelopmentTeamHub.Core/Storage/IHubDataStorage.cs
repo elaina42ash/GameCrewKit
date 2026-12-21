@@ -24,6 +24,9 @@ public interface IHubDataStorage
     /// <summary>本事务可用的工作请求存储，与命令幂等凭据独立。</summary>
     IWorkRequestDataStorage? WorkRequests => null;
 
+    /// <summary>可选的强度流水。未实现此扩展的存储继续提供原有协作能力。</summary>
+    IEffortDataStorage? Efforts => null;
+
     #endregion
 
     #region 成员绑定
